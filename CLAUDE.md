@@ -6,7 +6,7 @@ Spring Boot + React/Vite climbing log. Imports Mountain Project CSV ticks; Kaya 
 - `docs/roadmap.md` — phased plan and the original audit
 - `docs/review-2026-07-18.md` — 2026-07 review. C1/C2/H3 resolved (`433c5b2`), M9 + session-expired
   UX shipped (PRs #14/#15 + `f00954f`), H1 fixed 2026-08-06, M4 done 2026-08-08 (Register + Tick
-  DTOs). Open: H2, H4, mediums — see the vault Status note or memory for the live plan
+  DTOs). Open: H2, H4, mediums — see `docs/TODO.md` and the vault note `projects/more/ticklist-legacy-roadmap.md` for the plan
   (Flyway baseline → Phase 1 import seam → Kaya). **2026-08-15 addendum (N1–N20)** at the end of
   the same file: deployment-horizon issues — enum CHECK constraints frozen in the Flyway baseline
   (N1, blocks Kaya), API/SPA URL-namespace collision (N2), CI Postgres job on `ddl-auto=update`
@@ -15,10 +15,11 @@ Spring Boot + React/Vite climbing log. Imports Mountain Project CSV ticks; Kaya 
 
 ## Digest cache
 
-This repo has one at `~/.claude/digests/issue-tracker-qa-automation/INDEX.md` (59 files). **Grep it,
-don't read it whole.** See `~/.claude/CLAUDE.md` for the full rules and the measured tradeoff.
+This repo has one at `~/.claude/digests/issue-tracker-qa-automation/` (78 files). Look things up with the
+global tool instead of grepping the index, and never read `INDEX.md` whole. Full rules: `~/.claude/CLAUDE.md`.
 
-    grep -i -B2 -A6 "grade\|import" ~/.claude/digests/issue-tracker-qa-automation/INDEX.md
+    python ~/.claude/tools/build_digests.py --find "GradeParser|import"   # declarations as path:line, then path matches
+    python ~/.claude/tools/build_digests.py --show GradeParser.java       # one file's full digest
 
 A detached `post-commit` hook keeps it current, so it's usually fine without intervention.
 
